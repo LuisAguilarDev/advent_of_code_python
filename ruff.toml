@@ -1,0 +1,4 @@
+[lint]
+# Windows bind mounts show every file as executable inside the dev container,
+# which triggers false "executable without shebang" warnings.
+extend-ignore = ["EXE002"]
