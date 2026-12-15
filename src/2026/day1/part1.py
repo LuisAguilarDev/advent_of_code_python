@@ -14,6 +14,6 @@ def do_part_1() -> int:
     # for id, n in c.most_common(TOP_N):
     #     multiply *= int(id)
     # can be written as
-    multiply = prod(int(value) for value, _ in c.most_common(TOP_N))
-    logger.info(f"Multiply total: {multiply}")
-    return multiply
+    result = prod(int(value) for value, _ in c.most_common(TOP_N))
+    logger.info(f"{result=}")
+    return result
