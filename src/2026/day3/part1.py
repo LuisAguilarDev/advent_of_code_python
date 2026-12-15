@@ -3,16 +3,14 @@ from global_utils.utils import read_file
 
 TREE = "#"
 GROUND = "."
+SQUARE_PATTERN = "####"
 
 
 def parse_data(contents) -> list[list[str]]:
-    banks = []
+    map = []
     for line in contents:
-        banks.append(list(line))
-    return banks
-
-
-SQUARE_PATTERN = "####"
+        map.append(list(line))
+    return map
 
 
 def get_squares_from_position(r, c, grid) -> int:
@@ -20,8 +18,8 @@ def get_squares_from_position(r, c, grid) -> int:
     dr, dc = R - r - 1, C - c - 1
     max_square_size = min(dr, dc)
     count = 0
-    for size in range(1, max_square_size + 1):
-        coordinates = [(r, c), (r + size, c), (r, c + size), (r + size, c + size)]
+    for d in range(1, max_square_size + 1):
+        coordinates = [(r, c), (r + d, c), (r, c + d), (r + d, c + d)]
         pattern = "".join(grid[cr][cc] for (cr, cc) in coordinates)
         if pattern == SQUARE_PATTERN:
             count += 1

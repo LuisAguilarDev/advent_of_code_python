@@ -6,72 +6,64 @@ GROUND = "."
 
 
 def parse_data(contents) -> list[list[str]]:
-    banks = []
+    map = []
+    coordinates = set()
     for line in contents:
-        banks.append(list(line))
-    return banks
+        map.append(list(line))
+    for r, row in enumerate(map):
+        for c, value in enumerate(row):
+            if value == TREE:
+                coordinates.add((r, c))
+    return coordinates
 
 
-SQUARE_PATTERN = "####"
+def rotate_vector(vector: tuple[int, int]):
+    r, c = vector
+    return (c, -r)
 
 
-def get_squares_from_position(r, c, grid) -> int:
-    R, C = len(grid), len(grid[0])
-    dr, dc = R - r - 1, C - c - 1
-    max_square_size = min(dr, dc)
-    count = 0
-    for size in range(1, max_square_size + 1):
-        coordinates = [(r, c), (r + size, c), (r, c + size), (r + size, c + size)]
-        pattern = "".join(grid[cr][cc] for (cr, cc) in coordinates)
-        if pattern == SQUARE_PATTERN:
-            count += 1
-    return count
+def get_opposite_vector(vector: tuple[int, int]) -> tuple[int, int]:
+    r, c = vector
+    return (-r, -c)
 
 
-# this is too slow
-def get_rotated_squares(r, c, grid):
-    R, C = len(grid), len(grid[0])
+def add_vector(pos: tuple[int, int], vector: tuple[int, int]) -> tuple[int, int]:
+    return (pos[0] + vector[0], pos[1] + vector[1])
 
-    def in_bounds(r: int, c: int) -> bool:
-        return 0 <= r < R and 0 <= c < C
 
-    dr, dc = R - r - 1, C - c - 1
-    count = 0
-    if dr == 0 or dc == 0:
-        return count
-    max_square_size = dc + R - dc - 1
-    for size in range(2, max_square_size + 1):
-        for i in range(1, size):
-            da, db = i, size - i
-            coordinates = [
-                (r, c),
-                (r + da, c + db),
-                (r + da + db, c + db - da),
-                (r + db, c - da),
-            ]
-            if any(not in_bounds(cr, cc) for cr, cc in coordinates):
+def get_vector(pos1: tuple[int, int], pos2: tuple[int, int]) -> tuple[int, int]:
+    return (pos2[0] - pos1[0], pos2[1] - pos1[1])
+
+
+def count_squares(coordinates: set):
+    coords = list(coordinates)
+    found_squares = set()
+    visited = set()
+    for i in range(len(coords)):
+        for j in range(len(coords)):
+            if i == j or (i, j) in visited or (j, i) in visited:
                 continue
-            pattern = "".join(grid[cr][cc] for (cr, cc) in coordinates)
-            if pattern == SQUARE_PATTERN:
-                count += 1
-    return count
+            visited.add((i, j))
+            A = coords[i]
+            B = coords[j]
 
+            ab = get_vector(A, B)
+            rotated_vector = rotate_vector(ab)
+            opposite_vector = get_opposite_vector(rotated_vector)
+            for vector in (rotated_vector, opposite_vector):
+                C = add_vector(B, vector)
+                D = add_vector(A, vector)
 
-def count_squares(grid):
-    count = 0
-    for r, r_content in enumerate(grid):
-        for c, tile in enumerate(r_content):
-            if tile == GROUND:
-                continue
-            count += get_squares_from_position(r, c, grid)
-            count += get_rotated_squares(r, c, grid)
-    return count
+                if C in coordinates and D in coordinates:
+                    square = tuple(sorted((A, B, C, D)))
+                    found_squares.add(square)
+    return len(found_squares)
 
 
 def do_part_2() -> int:
     logger.info("Part 2")
     lines = read_file("data/input.txt")
-    grid = parse_data(lines)
-    total = count_squares(grid)
+    coordinates = parse_data(lines)
+    total = count_squares(coordinates)
     logger.info(f"Total squares: {total}")
     return total
