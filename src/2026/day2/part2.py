@@ -21,14 +21,14 @@ def run_program(instructions: str) -> int:
 
 
 def sort_instructions(instructions):
-    c = Counter(list(instructions))
+    freqs = Counter(list(instructions))
     ranked = sorted(PATTERN, key=lambda color: get_distance(START, color), reverse=True)
     # new_instructions = ""
-    # for w in ranked:
-    #     new_instructions += w * c[w]
+    # for color in ranked:
+    #     new_instructions += color * freqs[w]
     # return new_instructions
     # can be written as we cant use sum cause it is a string
-    return "".join(color * c[color] for color in ranked)
+    return "".join(color * freqs[color] for color in ranked)
 
 
 def do_part_2() -> int:
