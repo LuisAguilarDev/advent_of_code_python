@@ -1,8 +1,8 @@
 """Helper functions for loading and testing Advent of Code modules."""
 
-import os
-import importlib.util
 import importlib
+import importlib.util
+import os
 import sys
 from types import ModuleType
 
@@ -34,8 +34,10 @@ def load_module(path: str, src_root: str = "src", reload: bool = True) -> Module
         cur = os.path.abspath(start)
         while True:
             # heuristic: repo root should contain `src` and either `global_utils` or `README.md`
-            if (os.path.isdir(os.path.join(cur, "src")) and
-                    (os.path.isdir(os.path.join(cur, "global_utils")) or os.path.exists(os.path.join(cur, "README.md")))):
+            if os.path.isdir(os.path.join(cur, "src")) and (
+                os.path.isdir(os.path.join(cur, "global_utils"))
+                or os.path.exists(os.path.join(cur, "README.md"))
+            ):
                 return cur
             parent = os.path.dirname(cur)
             if parent == cur:
@@ -64,8 +66,7 @@ def load_module(path: str, src_root: str = "src", reload: bool = True) -> Module
             module_file = os.path.join(repo_root, *([src_root] + rel_parts))
         else:
             # treat as package/directory and assume index.py
-            module_file = os.path.join(
-                repo_root, src_root, *rel_parts, "index.py")
+            module_file = os.path.join(repo_root, src_root, *rel_parts, "index.py")
 
     module_file = os.path.abspath(module_file)
     if not os.path.exists(module_file):
