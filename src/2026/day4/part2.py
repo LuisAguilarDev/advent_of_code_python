@@ -13,11 +13,9 @@ def compare(candidate, original):
     return True
 
 
-def is_valid(candidate, original) -> bool:
-    step = len(candidate)
+def is_valid(step, original) -> bool:
+    original += ANY_COLOR * (-len(original) % step)
     pieces = [original[i : i + step] for i in range(0, len(original), step)]
-    if pieces and len(pieces[-1]) < step:
-        pieces[-1] += "?" * (step - len(pieces[-1]))
     for ch_pos in zip(*pieces):
         posibilities = set(ch_pos)
         posibilities.discard(ANY_COLOR)
@@ -28,9 +26,9 @@ def is_valid(candidate, original) -> bool:
 
 def solve(pattern):
     for i in range(len(pattern)):
-        candidate = pattern[: i + 1]
-        if is_valid(candidate, pattern):
-            return len(candidate)
+        step = i + 1
+        if is_valid(step, pattern):
+            return step
 
 
 def do_part_2() -> int:
