@@ -1,0 +1,6 @@
+B is between Z and X
+E is 2,-4 from X
+E is 2,-4 from C
+C is 4,6 from Z
+Z is at 1,1
+Q is at 100,100
