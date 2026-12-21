@@ -44,20 +44,18 @@ def press_button(button, value):
 
 
 def solve(buttons):
-    totals = set()
     pile = [0]
     visited = {0}
     while pile:
-        value = pile.pop()
+        prev_screen_value = pile.pop()
         for button in buttons:
-            next_value = press_button(button, value)
-            if len(str(next_value)) > 4:
-                next_value = value
-            if next_value not in visited:
-                pile.append(next_value)
-                totals.add(next_value)
-                visited.add(next_value)
-    return sum(totals)
+            next_screen_value = press_button(button, prev_screen_value)
+            if len(str(next_screen_value)) > 4:
+                next_screen_value = prev_screen_value
+            if next_screen_value not in visited:
+                pile.append(next_screen_value)
+                visited.add(next_screen_value)
+    return sum(visited)
 
 
 def do_part_2() -> int:

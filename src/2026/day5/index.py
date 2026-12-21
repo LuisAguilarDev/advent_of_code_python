@@ -9,7 +9,7 @@ def main():
     result_part_1 = do_part_1()
     assert result_part_1 == 18827
     result_part_2 = do_part_2()
-    # assert result_part_2 == 1746
+    assert result_part_2 == 40752998
 
 
 if __name__ == "__main__":
